@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneStudio Bangkok — Premium Sound Experience For Every Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #E01010;
+  --red-dark: #A50D0D;
+  --red-bright: #FF2020;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #242424;
+  --white: #FFFFFF;
+  --gray: #999999;
+  --gray-dim: rgba(255,255,255,0.12);
+  --font-heading: 'IBM Plex Sans Thai', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--black); color: var(--white); line-height: 1.7; overflow-x: hidden; font-size: 17px; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 3.5rem;
+  background: rgba(10,10,10,0.95);
+  border-bottom: 1px solid rgba(224,16,16,0.2);
+  backdrop-filter: blur(16px);
+  transition: padding 0.3s;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 0.8rem;
+  text-decoration: none;
+}
+
+.nav-logo-img {
+  height: 40px; width: auto;
+}
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.92rem; font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red); }
+
+.nav-cta {
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--white);
+  background: var(--red); border: none; cursor: pointer;
+  padding: 0.65rem 1.6rem; text-decoration: none; transition: all 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.nav-cta:hover { background: var(--red-bright); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 3.5rem 5rem; position: relative; overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 60% 40%, rgba(224,16,16,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(224,16,16,0.06) 0%, transparent 40%),
+    linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.75) 60%, var(--black) 100%),
+    url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1800&q=80') center/cover no-repeat;
+}
+
+.hero-grid-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(224,16,16,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224,16,16,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content { position: relative; max-width: 720px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(224,16,16,0.15); border: 1px solid rgba(224,16,16,0.4);
+  padding: 0.4rem 1rem; margin-bottom: 2rem;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--red);
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: pulse 1.5s infinite; }
+
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(3.8rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.98; letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+
+.hero-title .red { color: var(--red); }
+.hero-title .outline {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+  color: transparent;
+}
+
+.hero-slogan {
+  font-size: 1.05rem; font-weight: 400; color: rgba(255,255,255,0.5);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem;
+  animation: fadeUp 0.7s ease 0.5s both;
+}
+
+.hero-desc {
+  font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.65);
+  line-height: 2; max-width: 540px; margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s ease 0.65s both;
+}
+
+.hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.8s both; }
+
+.btn-primary {
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.08em; color: var(--white);
+  background: var(--red); border: none; cursor: pointer;
+  padding: 1rem 2.4rem; text-decoration: none; transition: all 0.25s;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+.btn-primary:hover { background: var(--red-bright); transform: translateY(-2px); }
+
+.btn-outline {
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.08em; color: rgba(255,255,255,0.75);
+  background: transparent; border: 1px solid rgba(255,255,255,0.25);
+  cursor: pointer; padding: 1rem 2.4rem; text-decoration: none; transition: all 0.25s;
+}
+.btn-outline:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); }
+
+.hero-stats {
+  position: absolute; right: 3.5rem; bottom: 5rem;
+  display: flex; flex-direction: column; gap: 1.8rem; text-align: right;
+  animation: fadeUp 0.7s ease 1s both;
+}
+.stat-num { font-family: var(--font-heading); font-size: 3rem; font-weight: 700; color: var(--red); line-height: 1; }
+.stat-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 0.2rem; }
+
+/* ─── STRIP ─── */
+.red-strip {
+  background: var(--red); padding: 0.9rem 3.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+}
+.strip-item { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); display: flex; align-items: center; gap: 0.6rem; }
+.strip-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.3); }
+
+/* ─── SECTION COMMONS ─── */
+section { padding: 5.5rem 3.5rem; }
+.section-eyebrow {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.section-eyebrow::before { content: ''; width: 1.8rem; height: 2px; background: var(--red); }
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em; line-height: 1.05; color: var(--white);
+}
+.section-title .red { color: var(--red); }
+
+/* ─── ABOUT ─── */
+.about { background: var(--dark); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+
+.about-logo-wrap {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dark2);
+  border: 1px solid rgba(224,16,16,0.15);
+  padding: 4rem 3rem;
+  overflow: hidden;
+}
+.about-logo-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(224,16,16,0.08) 0%, transparent 70%);
+}
+.about-logo-wrap img { width: 100%; max-width: 320px; position: relative; }
+
+.about-logo-corner {
+  position: absolute; width: 20px; height: 20px;
+  border-color: var(--red); border-style: solid;
+}
+.corner-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+.about-text p { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 2; }
+.about-text p + p { margin-top: 1rem; }
+
+.about-pillars {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+}
+.pillar {
+  background: var(--dark2); border-left: 3px solid var(--red);
+  padding: 1rem 1.2rem;
+}
+.pillar-text { font-size: 0.92rem; font-weight: 500; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+/* ─── SERVICES ─── */
+.services { background: var(--black); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5px; margin-top: 3.5rem;
+  background: rgba(224,16,16,0.12);
+  border: 1px solid rgba(224,16,16,0.12);
+}
+.service-card {
+  background: var(--dark); padding: 2.5rem 2rem;
+  position: relative; overflow: hidden; transition: background 0.3s;
+}
+.service-card:hover { background: var(--dark2); }
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--red); transform: scaleX(0); transition: transform 0.3s;
+}
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-num {
+  font-family: var(--font-heading); font-size: 5rem; font-weight: 700; line-height: 1;
+  color: rgba(224,16,16,0.07); position: absolute; top: 1rem; right: 1.5rem;
+}
+.service-icon { font-size: 1.8rem; margin-bottom: 1.2rem; display: block; }
+.service-title {
+  font-family: var(--font-body); font-size: 1.05rem; font-weight: 700;
+  letter-spacing: 0.03em; color: var(--white); margin-bottom: 0.75rem;
+}
+.service-desc { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.85; margin-bottom: 1.2rem; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.2rem 0.6rem;
+}
+
+/* ─── EQUIPMENT ─── */
+.equipment { background: var(--dark); }
+.equip-intro-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: end; margin-bottom: 3rem; }
+.equip-intro p { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 2; margin-top: 1.2rem; }
+
+.brands-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; }
+.brands-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.brand-pill {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.4rem 1rem; transition: all 0.25s;
+}
+.brand-pill:hover { color: var(--red); border-color: var(--red-dark); }
+
+.equip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px; background: rgba(224,16,16,0.1); }
+.equip-col { background: var(--dark2); padding: 2rem 1.5rem; }
+.equip-col-title {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 1.2rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(224,16,16,0.2);
+}
+.equip-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.equip-list li { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.55); display: flex; gap: 0.5rem; align-items: flex-start; }
+.equip-list li::before { content: '▸'; color: var(--red); font-size: 0.6rem; margin-top: 0.3rem; flex-shrink: 0; }
+
+/* ─── EVENTS ─── */
+.events { background: var(--black); }
+.events-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5px; margin-top: 3.5rem; background: rgba(224,16,16,0.1);
+}
+.event-card {
+  background: var(--dark); padding: 2.5rem 1.8rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: background 0.3s; position: relative; overflow: hidden;
+}
+.event-card:hover { background: var(--dark2); }
+.event-card:hover .event-num { color: rgba(224,16,16,0.15); }
+.event-num {
+  font-family: var(--font-heading); font-size: 4.5rem; line-height: 1;
+  color: rgba(255,255,255,0.04); transition: color 0.3s;
+  position: absolute; top: 0.5rem; right: 1rem;
+}
+.event-icon { font-size: 2rem; }
+.event-title { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em; color: var(--white); }
+.event-desc { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+/* ─── WHY ─── */
+.why { background: var(--dark); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+.why-card {
+  background: var(--dark2); border: 1px solid rgba(224,16,16,0.1);
+  padding: 2rem 2rem; display: flex; gap: 1.5rem;
+  transition: border-color 0.3s;
+}
+.why-card:hover { border-color: rgba(224,16,16,0.4); }
+.why-icon {
+  width: 3rem; height: 3rem; flex-shrink: 0;
+  background: rgba(224,16,16,0.1); border: 1px solid rgba(224,16,16,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.why-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--white); }
+.why-desc { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.8; }
+
+/* ─── PROCESS ─── */
+.process { background: var(--black); }
+.process-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3.5rem; position: relative; }
+.process-row::before {
+  content: ''; position: absolute;
+  top: 1.8rem; left: calc(12.5% + 1.5rem); right: calc(12.5% + 1.5rem);
+  height: 1px; background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark));
+}
+.process-step { padding: 0 2rem; text-align: center; }
+.step-circle {
+  width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  border: 2px solid var(--red); background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.8rem;
+  font-family: var(--font-heading); font-size: 1.4rem; color: var(--red);
+  position: relative; z-index: 1;
+}
+.step-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; }
+.step-desc { font-size: 0.82rem; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+/* ─── CONTACT ─── */
+.contact { background: var(--dark2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+.contact-info-title { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 2; margin: 1.5rem 0 2.5rem; }
+
+.contact-channels { display: flex; flex-direction: column; gap: 1rem; }
+.channel {
+  display: flex; align-items: center; gap: 1.2rem;
+  background: var(--dark); border: 1px solid rgba(224,16,16,0.1);
+  padding: 1rem 1.4rem; text-decoration: none; transition: all 0.2s;
+}
+.channel:hover { border-color: var(--red); background: rgba(224,16,16,0.05); }
+.channel-icon {
+  width: 2.5rem; height: 2.5rem; flex-shrink: 0; border-radius: 50%;
+  background: rgba(224,16,16,0.15); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.channel-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.channel-value { font-size: 0.9rem; font-weight: 500; color: var(--white); margin-top: 0.1rem; }
+
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+.form-input, .form-select, .form-textarea {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white); padding: 0.85rem 1rem;
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 300;
+  width: 100%; outline: none; transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--red); }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.18); }
+.form-select option { background: var(--dark2); }
+.form-textarea { min-height: 110px; resize: vertical; }
+.form-submit {
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--white); background: var(--red);
+  border: none; cursor: pointer; padding: 1.1rem 2.5rem; transition: all 0.2s;
+  align-self: flex-start;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+.form-submit:hover { background: var(--red-bright); transform: translateY(-2px); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black); border-top: 1px solid rgba(224,16,16,0.15);
+  padding: 2.5rem 3.5rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo-wrap { display: flex; align-items: center; gap: 0.8rem; }
+.footer-logo-img { height: 32px; }
+.footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+.footer-links a {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--red); }
+.footer-copy { font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); letter-spacing: 0.05em; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── MOBILE ─── */
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+@media (max-width: 960px) {
+  nav { padding: 0.9rem 1.5rem; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 0 1.5rem 4rem; min-height: 95vh; }
+  .hero-stats { display: none; }
+  .hero-title { font-size: 3.5rem; }
+  .about-grid, .equip-intro-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .equip-grid { grid-template-columns: 1fr 1fr; }
+  .events-grid { grid-template-columns: 1fr 1fr; }
+  .process-row { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .process-row::before { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+  .red-strip { padding: 0.8rem 1.5rem; gap: 1.2rem; }
+}
+@media (max-width: 600px) {
+  .equip-grid { grid-template-columns: 1fr; }
+  .events-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">เกี่ยวกับเรา</a></li>
+    <li><a href="#services">บริการ</a></li>
+    <li><a href="#equipment">อุปกรณ์</a></li>
+    <li><a href="#events">ประเภทงาน</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">ขอใบเสนอราคา</a>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Premium Sound Experience For Every Event</div>
+    <h1 class="hero-title">
+      <span class="red">ONE</span>STUDIO<br>
+      <span class="outline">BANGKOK</span>
+    </h1>
+    <p class="hero-slogan">บริการเช่าเครื่องเสียงระดับ Professional</p>
+    <p class="hero-desc">
+      เราเชื่อว่า "คุณภาพเสียง" คือหัวใจสำคัญของบรรยากาศในงานที่ดี
+      ทุกเสียงต้องชัดเจน มีมิติ และสร้างประสบการณ์ที่น่าประทับใจ
+      ด้วยประสบการณ์มากกว่า 10 ปี และอุปกรณ์ระดับ Professional
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">ปรึกษาฟรีทันที</a>
+      <a href="#services" class="btn-outline">ดูบริการทั้งหมด</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">10+</div><div class="stat-label">ปีประสบการณ์</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">งานสำเร็จ</div></div>
+    <div><div class="stat-num">BKK</div><div class="stat-label">& ปริมณฑล</div></div>
+  </div>
+</section>
+
+<!-- RED STRIP -->
+<div class="red-strip">
+  <div class="strip-item">🎵 Event Sound</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item">💍 Wedding</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item">🎤 Artist Support</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item">🎛 Live Music & DJ</div>
+  <div class="strip-sep"></div>
+  <div class="strip-item">🏢 Corporate Event</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-eyebrow">Who We Are</div>
+  <h2 class="section-title">ONE<span class="red">STUDIO</span>.BKK</h2>
+  <div class="about-grid">
+    <div class="about-logo-wrap">
+      <div class="about-logo-corner corner-tl"></div>
+      <div class="about-logo-corner corner-tr"></div>
+      <div class="about-logo-corner corner-bl"></div>
+      <div class="about-logo-corner corner-br"></div>
+      <img src="logo.png">
+    </div>
+    <div class="about-text">
+      <p>OneStudio.bkk ให้บริการเช่าเครื่องเสียงระดับ Professional สำหรับงาน Event, Wedding, Party, Mini Concert, Live Music และงานองค์กรต่างๆ ในกรุงเทพและปริมณฑล</p>
+      <p>ด้วยประสบการณ์ด้านระบบเสียงมากกว่า 10 ปี เราให้ความสำคัญตั้งแต่การเลือกใช้อุปกรณ์ การออกแบบระบบเสียง ไปจนถึงการควบคุมหน้างานโดยทีมงานมืออาชีพ เพื่อให้ได้ Sound Quality ที่ดีที่สุดในทุกงาน</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-text">เครื่องเสียงระดับ Professional</div></div>
+        <div class="pillar"><div class="pillar-text">ทีมงาน 10+ ปีประสบการณ์</div></div>
+        <div class="pillar"><div class="pillar-text">Support ศิลปินและนักดนตรีได้จริง</div></div>
+        <div class="pillar"><div class="pillar-text">ดูแลตั้งแต่ Setup จนจบงาน</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-eyebrow">Our Services</div>
+  <h2 class="section-title">บริการ<span class="red">ของเรา</span></h2>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">🎪</span>
+      <div class="service-title">เช่าเครื่องเสียงสำหรับ Event</div>
+      <div class="service-desc">ระบบเสียงครบชุดสำหรับงาน Event ทุกขนาด พร้อมทีมช่างและวิศวกรเสียงมืออาชีพดูแลหน้างาน</div>
+      <div class="service-tags"><span class="tag">PA System</span><span class="tag">Engineer</span><span class="tag">Setup & Teardown</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">💍</span>
+      <div class="service-title">Wedding Ceremony & After Party</div>
+      <div class="service-desc">ระบบเสียงหรูหราสำหรับงานแต่งงาน ตั้งแต่พิธีไปจนถึง After Party ให้ทุกช่วงของงานพิเศษ</div>
+      <div class="service-tags"><span class="tag">Ceremony</span><span class="tag">After Party</span><span class="tag">Premium</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">🎉</span>
+      <div class="service-title">Party & Private Event</div>
+      <div class="service-desc">ปรับแต่งระบบเสียงตามสไตล์งาน House Party, Rooftop, Birthday Party ให้เสียงดีมีคลาสทุกที่</div>
+      <div class="service-tags"><span class="tag">Private</span><span class="tag">Birthday</span><span class="tag">Rooftop</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">🎸</span>
+      <div class="service-title">Live Music & DJ</div>
+      <div class="service-desc">ระบบเสียงสำหรับวงดนตรีสดและ DJ พร้อม Stage Monitor, Backline และ DI Box ครบชุด</div>
+      <div class="service-tags"><span class="tag">Live Band</span><span class="tag">DJ Setup</span><span class="tag">Monitor</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">🍸</span>
+      <div class="service-title">ร้านอาหาร / Bar / Cafe</div>
+      <div class="service-desc">ออกแบบและติดตั้งระบบเสียงสำหรับสถานที่ถาวร ให้บรรยากาศดี เสียงชัด เหมาะกับทุกพื้นที่</div>
+      <div class="service-tags"><span class="tag">Restaurant</span><span class="tag">Bar</span><span class="tag">Cafe</span></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <span class="service-icon">🎤</span>
+      <div class="service-title">Mini Concert & Artist Support</div>
+      <div class="service-desc">บริการครบวงจรสำหรับศิลปิน Technical Rider, IEM System, Backline พร้อม Crew มืออาชีพ</div>
+      <div class="service-tags"><span class="tag">Artist Rider</span><span class="tag">IEM</span><span class="tag">Backline</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment" id="equipment">
+  <div class="equip-intro-grid">
+    <div class="equip-intro">
+      <div class="section-eyebrow">Our Gear</div>
+      <h2 class="section-title">อุปกรณ์<span class="red">ระดับโลก</span></h2>
+      <p>เลือกใช้อุปกรณ์ระดับ Premium และ Professional Audio จากแบรนด์มาตรฐานงาน Live Sound เพื่อให้ได้คุณภาพเสียงที่คมชัด เสถียร ตอบสนองการใช้งานจริงของนักดนตรีและศิลปิน</p>
+    </div>
+    <div>
+      <div class="brands-label">แบรนด์ที่เราใช้</div>
+      <div class="brands-wrap">
+        <span class="brand-pill">Midas</span>
+        <span class="brand-pill">Electro-Voice</span>
+        <span class="brand-pill">Shure</span>
+        <span class="brand-pill">Yamaha</span>
+        <span class="brand-pill">VL Audio</span>
+        <span class="brand-pill">Mogami</span>
+        <span class="brand-pill">Canare</span>
+        <span class="brand-pill">Neutrik</span>
+        <span class="brand-pill">K&M</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="equip-grid">
+    <div class="equip-col">
+      <div class="equip-col-title">🎛 Console & Mixing</div>
+      <ul class="equip-list">
+        <li>Midas Digital Mixing Console</li>
+        <li>Digital Channel Strip</li>
+        <li>Outboard Effects Unit</li>
+        <li>Signal Processor</li>
+      </ul>
+    </div>
+    <div class="equip-col">
+      <div class="equip-col-title">🔊 Speaker System</div>
+      <ul class="equip-list">
+        <li>VL Audio Professional Speaker</li>
+        <li>Electro-Voice Monitor Speaker</li>
+        <li>Subwoofer System</li>
+        <li>Stage Monitor Wedge</li>
+      </ul>
+    </div>
+    <div class="equip-col">
+      <div class="equip-col-title">🎤 Microphone</div>
+      <ul class="equip-list">
+        <li>Shure Microphone Series</li>
+        <li>Wireless Handheld System</li>
+        <li>Lapel / Headset Mic</li>
+        <li>Instrument Mic</li>
+      </ul>
+    </div>
+    <div class="equip-col">
+      <div class="equip-col-title">🥁 Backline & Accessories</div>
+      <ul class="equip-list">
+        <li>Yamaha Stage Custom Drum Kit</li>
+        <li>Mogami / Canare Signal Cable</li>
+        <li>Neutrik Connector</li>
+        <li>K&M Stand Series</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="section-eyebrow">Event Types</div>
+  <h2 class="section-title">ประเภท<span class="red">งานที่รับ</span></h2>
+  <div class="events-grid">
+    <div class="event-card"><div class="event-num">01</div><div class="event-icon">💍</div><div class="event-title">Wedding</div><div class="event-desc">งานแต่งงาน ทั้ง Ceremony และ After Party</div></div>
+    <div class="event-card"><div class="event-num">02</div><div class="event-icon">🏢</div><div class="event-title">Corporate Event</div><div class="event-desc">งานองค์กร สัมมนา ประชุมใหญ่</div></div>
+    <div class="event-card"><div class="event-num">03</div><div class="event-icon">🎉</div><div class="event-title">Private Party</div><div class="event-desc">งานส่วนตัว House Party, Rooftop</div></div>
+    <div class="event-card"><div class="event-num">04</div><div class="event-icon">🎂</div><div class="event-title">Birthday Party</div><div class="event-desc">งานวันเกิดทุกขนาด</div></div>
+    <div class="event-card"><div class="event-num">05</div><div class="event-icon">🎸</div><div class="event-title">Live Music</div><div class="event-desc">วงดนตรีสด Acoustic และ Full Band</div></div>
+    <div class="event-card"><div class="event-num">06</div><div class="event-icon">🎵</div><div class="event-title">Mini Concert</div><div class="event-desc">คอนเสิร์ตขนาดเล็ก-กลาง</div></div>
+    <div class="event-card"><div class="event-num">07</div><div class="event-icon">✂️</div><div class="event-title">Opening Event</div><div class="event-desc">งานเปิดตัว Grand Opening</div></div>
+    <div class="event-card"><div class="event-num">08</div><div class="event-icon">🎙</div><div class="event-title">Conference & Seminar</div><div class="event-desc">ประชุม สัมมนา อบรมทุกรูปแบบ</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-eyebrow">Why Choose Us</div>
+  <h2 class="section-title">ทำไมต้อง<span class="red">OneStudio</span></h2>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🏆</div><div><div class="why-title">เครื่องเสียงระดับ Professional</div><div class="why-desc">คัดสรรอุปกรณ์จากแบรนด์มาตรฐาน Live Sound ระดับโลก ดูแลรักษาพร้อมใช้งานอยู่เสมอ</div></div></div>
+    <div class="why-card"><div class="why-icon">⏱</div><div><div class="why-title">ประสบการณ์มากกว่า 10 ปี</div><div class="why-desc">ทีมงานที่เข้าใจทุกรูปแบบงาน พร้อมรับมือทุกสถานการณ์ได้อย่างมืออาชีพ</div></div></div>
+    <div class="why-card"><div class="why-icon">🎯</div><div><div class="why-title">ใส่ใจภาพลักษณ์ของงาน</div><div class="why-desc">ไม่เพียงเสียงดี แต่การวาง Setup ยังต้องสวยงาม เข้ากับธีมงานของคุณ</div></div></div>
+    <div class="why-card"><div class="why-icon">🎤</div><div><div class="why-title">Support นักดนตรี & ศิลปินได้จริง</div><div class="why-desc">เข้าใจ Technical Rider รองรับทุก Backline Setup ได้ตามมาตรฐานศิลปิน</div></div></div>
+    <div class="why-card"><div class="why-icon">🔧</div><div><div class="why-title">ดูแลตั้งแต่ Setup จนจบงาน</div><div class="why-desc">ทีม Engineer อยู่หน้างานตลอด พร้อม Backup อุปกรณ์สำรองทุกชิ้น</div></div></div>
+    <div class="why-card"><div class="why-icon">📐</div><div><div class="why-title">ปรับระบบตามขนาดงาน</div><div class="why-desc">ออกแบบระบบเสียงให้เหมาะกับพื้นที่จริง ไม่ over spec ไม่ under spec</div></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div style="text-align:center; margin-bottom:0.5rem;">
+    <div class="section-eyebrow" style="justify-content:center;">How It Works</div>
+    <h2 class="section-title">ขั้นตอน<span class="red">การทำงาน</span></h2>
+  </div>
+  <div class="process-row">
+    <div class="process-step"><div class="step-circle">1</div><div class="step-title">ปรึกษา</div><div class="step-desc">แจ้งประเภทงาน สถานที่ วันที่ และงบประมาณ เราวิเคราะห์และแนะนำระบบที่เหมาะสม</div></div>
+    <div class="process-step"><div class="step-circle">2</div><div class="step-title">เสนอราคา</div><div class="step-desc">ส่งใบเสนอราคาโดยละเอียด พร้อม Sound System Layout ภายใน 24 ชั่วโมง</div></div>
+    <div class="process-step"><div class="step-circle">3</div><div class="step-title">ติดตั้ง</div><div class="step-desc">ขนส่ง ติดตั้ง และ Sound Check ก่อนงานเริ่ม เพื่อความสมบูรณ์แบบ</div></div>
+    <div class="process-step"><div class="step-circle">4</div><div class="step-title">ดูแลงาน</div><div class="step-desc">Engineer ประจำงานตลอด แก้ปัญหาได้ทันที พร้อม Backup อุปกรณ์สำรอง</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-eyebrow">Contact Us</div>
+      <h2 class="section-title">ปรึกษา<span class="red">ฟรี</span></h2>
+      <p class="contact-info-title">บอกรายละเอียดงาน เราจะออกแบบระบบเสียงที่เหมาะสมและส่งใบเสนอราคาให้ภายใน 24 ชั่วโมง</p>
+      <div class="contact-channels">
+        <a href="tel:0925259519" class="channel">
+          <div class="channel-icon">📞</div>
+          <div><div class="channel-label">โทรศัพท์ / LINE</div><div class="channel-value">092-525-9519</div></div>
+        </a>
+        <a href="https://www.instagram.com/onestudio.bangkok/" target="_blank" class="channel">
+          <div class="channel-icon">📷</div>
+          <div><div class="channel-label">Instagram</div><div class="channel-value">@onestudio.bangkok</div></div>
+        </a>
+        <a href="https://www.tiktok.com/@onestudio.bkk" target="_blank" class="channel">
+          <div class="channel-icon">🎵</div>
+          <div><div class="channel-label">TikTok</div><div class="channel-value">@onestudio.bkk</div></div>
+        </a>
+        <a href="#" class="channel">
+          <div class="channel-icon">📍</div>
+          <div><div class="channel-label">พื้นที่ให้บริการ</div><div class="channel-value">กรุงเทพและปริมณฑล</div></div>
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">ชื่อ - นามสกุล</label>
+          <input type="text" class="form-input" placeholder="ชื่อของคุณ" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">เบอร์โทร / LINE</label>
+          <input type="tel" class="form-input" placeholder="09X-XXX-XXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ประเภทงาน</label>
+        <select class="form-select">
+          <option value="">เลือกประเภทงาน</option>
+          <option>Wedding Ceremony & After Party</option>
+          <option>Corporate Event / Seminar</option>
+          <option>Private Party / Birthday</option>
+          <option>Live Music / Mini Concert</option>
+          <option>Artist Support</option>
+          <option>Opening Event</option>
+          <option>Bar / Cafe / Restaurant</option>
+          <option>อื่นๆ</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">วันที่จัดงาน</label>
+          <input type="date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">จำนวนผู้เข้าร่วม</label>
+          <select class="form-select">
+            <option>น้อยกว่า 50 คน</option>
+            <option>50–150 คน</option>
+            <option>150–500 คน</option>
+            <option>500–1,000 คน</option>
+            <option>มากกว่า 1,000 คน</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">รายละเอียดเพิ่มเติม</label>
+        <textarea class="form-textarea" placeholder="สถานที่จัดงาน, อุปกรณ์ที่ต้องการ, งบประมาณโดยประมาณ..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">ส่งข้อมูล →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-wrap">
+    <img src="logo.png">
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">เกี่ยวกับเรา</a></li>
+    <li><a href="#services">บริการ</a></li>
+    <li><a href="#equipment">อุปกรณ์</a></li>
+    <li><a href="#events">ประเภทงาน</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 OneStudio Bangkok. All rights reserved.</div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'ส่งข้อมูลแล้ว ✓';
+  btn.style.background = '#2a7a2a';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'ส่งข้อมูล →';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+}
+
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.padding = window.scrollY > 60 ? '0.6rem 3.5rem' : '1rem 3.5rem';
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.service-card, .event-card, .equip-col, .why-card, .process-step, .channel, .pillar').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
